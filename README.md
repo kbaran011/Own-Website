@@ -4,11 +4,10 @@ A modern, fully static personal portfolio site. No frameworks, no build step —
 
 **Live features:**
 - Dark / light mode (persisted via `localStorage`)
-- Scroll-triggered reveal animations, with staggered delays on cards and timeline items
-- Scroll progress bar at the top of the page
+- Grayscale design system (Schibsted Grotesk + IBM Plex Mono); hero "stack" diagram where tone encodes depth
+- Scroll-triggered reveal animations; respects `prefers-reduced-motion`
 - Active nav link tracking based on scroll position (bounds cached, recomputed on resize)
-- Vertical timeline for experience
-- Case-study cards with screenshots, plus a compact project card grid
+- Project rows with grayscale screenshots that return to color on hover, plus a compact "more projects" list
 - Responsive mobile nav with hamburger → X animation
 - SEO layer: canonical URL, Open Graph + Twitter cards, JSON-LD `Person` schema, `sitemap.xml`, `robots.txt`
 
@@ -42,12 +41,12 @@ python3 -m http.server 8000
 ```
 ├── index.html         # All content and markup (incl. SEO head + JSON-LD)
 ├── styles.css         # Design system, layout, animations, dark mode
-├── script.js          # Theme toggle, scroll progress, reveals, active nav, mobile nav
+├── script.js          # Theme toggle, reveals, active nav, mobile nav
 ├── resume.pdf         # CV — linked from the contact section
 ├── sitemap.xml        # Single-URL sitemap
 ├── robots.txt         # Allow-all + sitemap reference
 ├── assets/
-│   ├── photo.jpg      # Profile photo (used in hero)
+│   ├── photo.jpg      # Profile photo (used in About)
 │   ├── og-image.png   # 1200×630 social share image
 │   └── shots/         # Case-study screenshots
 └── README.md

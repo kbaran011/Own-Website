@@ -5,14 +5,10 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // ─── Scroll progress bar ──────────────────────────────────────────────────────
-  var scrollBar = document.getElementById("scrollProgress");
+  // ─── Scroll handler ───────────────────────────────────────────────────────────
   window.addEventListener("scroll", onScroll, { passive: true });
 
   function onScroll() {
-    var docEl = document.documentElement;
-    var pct = (docEl.scrollTop / (docEl.scrollHeight - window.innerHeight)) * 100;
-    if (scrollBar) scrollBar.style.width = pct + "%";
     updateActiveNav();
     updateHeaderShadow();
   }
@@ -56,17 +52,9 @@
     });
   }, { threshold: 0.1, rootMargin: "0px 0px -36px 0px" });
 
-  // Stagger work cards
-  document.querySelectorAll(".work-grid .reveal").forEach(function (el, i) {
-    el.dataset.delay = (i % 2) * 100;
-  });
-  // Stagger contact cards
-  document.querySelectorAll(".contact-grid .reveal").forEach(function (el, i) {
-    el.dataset.delay = i * 80;
-  });
-  // Stagger timeline items
-  document.querySelectorAll(".timeline-item.reveal").forEach(function (el, i) {
-    el.dataset.delay = i * 160;
+  // Stagger the "more projects" rows
+  document.querySelectorAll(".more-list .reveal").forEach(function (el, i) {
+    el.dataset.delay = i * 70;
   });
 
   document.querySelectorAll(".reveal").forEach(function (el) {
